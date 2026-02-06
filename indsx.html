@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎NR PROFIT MASTER 💎</title>
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-red: #ff0040;
+            --glass-bg: rgba(0, 0, 0, 0.9);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            background: #000;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        #prismWidget {
+            position: fixed;
+            top: 15%;
+            right: 15px;
+            width: 290px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 3px solid var(--neon-blue);
+            border-radius: 25px;
+            padding: 20px 10px;
+            color: white;
+            text-align: center;
+            z-index: 10000;
+            cursor: move;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 1), inset 0 0 15px rgba(0, 212, 255, 0.3);
+            transition: border-color 0.5s ease;
+        }
+
+        .title {
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 0px #000, 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+
+        .period-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed var(--neon-blue);
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        #periodDisplay {
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-blue);
+            letter-spacing: 1px;
+        }
+
+        #predictionText {
+            font-size: 60px;
+            font-weight: 900;
+            margin: 10px 0;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 4px 4px 0px #000, 
+                         0 0 20px var(--neon-blue), 
+                         0 0 40px var(--neon-blue),
+                         0 0 60px var(--neon-blue);
+            transition: 0.5s ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 15px;
+        }
+
+        .stat-card span {
+            font-size: 10px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-card b {
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        .prism-input {
+            width: 80%;
+            background: #000;
+            border: 2px solid var(--neon-blue);
+            padding: 12px;
+            border-radius: 12px;
+            color: #fff;
+            margin-bottom: 10px;
+            text-align: center;
+            outline: none;
+        }
+
+        .prism-btn {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-red));
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            width: 85%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .progress-container {
+            margin-top: 20px;
+            height: 8px;
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-red));
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        #timerText {
+            font-size: 11px;
+            margin-top: 8px;
+            color: var(--neon-blue);
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        #popMsg {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-red);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: none;
+            z-index: 100001;
+            box-shadow: 0 0 20px var(--neon-red);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<iframe src="https://tkclub.vip/#/register?invitationCode=15264182620"></iframe>
+
+<div id="prismWidget">
+    <div class="title">💎 NR PROFIT MASTER 💎</div>
+    
+    <div id="loginView">
+        <input type="password" id="keyInp" class="prism-input" placeholder="ENTER ACCESS KEY">
+        <button class="prism-btn" onclick="startApp()">LOG IN</button>
+    </div>
+
+    <div id="resultView" style="display:none;">
+        <div class="period-box">
+            PERIOD: <span id="periodDisplay">LOADING...</span>
+        </div>
+        <div id="predictionText">WAIT</div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>NUMBER</span>
+                <b id="numRes">--</b>
+            </div>
+            <div class="stat-card">
+                <span>COLOR</span>
+                <b id="colRes">--</b>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div id="progressBar"></div>
+        </div>
+        <div id="timerText">SYNCING...</div>
+    </div>
+</div>
+
+<div id="popMsg"></div>
+
+<script>
+    // আপনার নতুন পাসওয়ার্ড এখানে সেট করা হয়েছে
+    const MASTER_KEY = "NIROB"; 
+    let lastMinute = -1;
+
+    function startApp() {
+        const inputKey = document.getElementById("keyInp").value;
+        if(inputKey === MASTER_KEY) {
+            msg("ACCESS GRANTED");
+            document.getElementById("loginView").style.display = "none";
+            document.getElementById("resultView").style.display = "block";
+            runEngine();
+        } else {
+            msg("INVALID KEY CODE");
+        }
+    }
+
+    function runEngine() {
+        setInterval(() => {
+            const now = new Date();
+            const sec = now.getSeconds();
+            const min = now.getMinutes();
+            const hour = now.getHours();
+
+            const year = now.getUTCFullYear();
+            const month = String(now.getUTCMonth() + 1).padStart(2, '0');
+            const day = String(now.getUTCDate()).padStart(2, '0');
+            
+            const totalMinutes = (hour * 60) + min;
+            const periodSuffix = String(totalMinutes + 1).padStart(4, '0');
+            
+            const period = year + month + day + "01" + periodSuffix;
+            document.getElementById("periodDisplay").innerText = period;
+
+            document.getElementById("progressBar").style.width = (sec / 60) * 100 + "%";
+            document.getElementById("timerText").innerText = "NEXT UPDATE: " + (60 - sec) + "S";
+
+            if(min !== lastMinute) {
+                lastMinute = min;
+                generateSignal();
+            }
+        }, 1000);
+    }
+
+    function generateSignal() {
+        const outcomes = ["BIG", "SMALL"];
+        const res = outcomes[Math.floor(Math.random() * outcomes.length)];
+        
+        let numArr = [];
+        if(res === "BIG") {
+            let n1 = Math.floor(Math.random() * 5) + 5;
+            let n2 = Math.floor(Math.random() * 5) + 5;
+            if(n1 === n2) n2 = (n1 === 9) ? n1 - 1 : n1 + 1;
+            numArr = [n1, n2];
+        } else {
+            let n1 = Math.floor(Math.random() * 5);
+            let n2 = Math.floor(Math.random() * 5);
+            if(n1 === n2) n2 = (n1 === 4) ? n1 - 1 : n1 + 1;
+            numArr = [n1, n2];
+        }
+
+        const finalNumbers = numArr.join(", ");
+        const pTxt = document.getElementById("predictionText");
+        const widget = document.getElementById("prismWidget");
+        pTxt.innerText = res;
+
+        if(res === "BIG") {
+            pTxt.style.textShadow = "4px 4px 0px #000, 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue), 0 0 60px var(--neon-blue)";
+            widget.style.borderColor = "var(--neon-blue)";
+            widget.style.boxShadow = "0 0 30px rgba(0, 212, 255, 0.5)";
+        } else {
+            pTxt.style.textShadow = "4px 4px 0px #000, 0 0 20px var(--neon-red), 0 0 40px var(--neon-red), 0 0 60px var(--neon-red)";
+            widget.style.borderColor = "var(--neon-red)";
+            widget.style.boxShadow = "0 0 30px rgba(255, 0, 64, 0.5)";
+        }
+
+        document.getElementById("numRes").innerText = finalNumbers;
+        
+        let mainNum = numArr[0];
+        let col = (mainNum % 2 === 0) ? "RED" : "GREEN";
+        if(mainNum === 0 || mainNum === 5) col = "VIOLET";
+
+        const colEl = document.getElementById("colRes");
+        colEl.innerText = col;
+        colEl.style.color = (col === "GREEN") ? "#00ff88" : (col === "RED" ? "#ff0040" : "#cc00ff");
+        colEl.style.textShadow = `0 0 10px ${colEl.style.color}`;
+
+        msg("PREDICTION UPDATED");
+    }
+
+    function msg(t) {
+        const m = document.getElementById("popMsg");
+        m.innerText = t;
+        m.style.display = "block";
+        setTimeout(() => m.style.display = "none", 3000);
+    }
+
+    // Drag and Drop Logic
+    const box = document.getElementById("prismWidget");
+    let drag = false, ox, oy;
+    
+    box.addEventListener("mousedown", (e) => { drag = true; ox = e.clientX - box.offsetLeft; oy = e.clientY - box.offsetTop; });
+    box.addEventListener("touchstart", (e) => { drag = true; ox = e.touches[0].clientX - box.offsetLeft; oy = e.touches[0].clientY - box.offsetTop; });
+    document.addEventListener("mouseup", () => drag = false);
+    document.addEventListener("touchend", () => drag = false);
+    document.addEventListener("mousemove", (e) => { if (!drag) return; box.style.left = (e.clientX - ox) + "px"; box.style.top = (e.clientY - oy) + "px"; });
+    document.addEventListener("touchmove", (e) => { if (!drag) return; box.style.left = (e.touches[0].clientX - ox) + "px"; box.style.top = (e.touches[0].clientY - oy) + "px"; });
+</script>
+</body>
+</html>
